@@ -1,0 +1,197 @@
+{
+  "@@locale": "en",
+  "app_name": "ContaCarbo",
+  "@app_name": {
+    "description": "Application name."
+  },
+  "home_greeting": "Hello!",
+  "@home_greeting": {
+    "description": "Greeting when there is no user name."
+  },
+  "home_greeting_with_name": "Hello, {name}!",
+  "@home_greeting_with_name": {
+    "description": "Greeting using the first name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ana"
+      }
+    }
+  },
+  "home_choose_meal": "Choose your meal",
+  "@home_choose_meal": {
+    "description": "Main home heading."
+  },
+  "meal_breakfast": "Breakfast",
+  "@meal_breakfast": {
+    "description": "Breakfast card label."
+  },
+  "meal_lunch": "Lunch",
+  "@meal_lunch": {
+    "description": "Lunch card label."
+  },
+  "meal_dinner": "Dinner",
+  "@meal_dinner": {
+    "description": "Dinner card label."
+  },
+  "meal_snack": "Snack",
+  "@meal_snack": {
+    "description": "Snack card label."
+  },
+  "meal_start_counting": "Start counting",
+  "@meal_start_counting": {
+    "description": "Action for a configured meal."
+  },
+  "meal_configure_calculation": "Configure calculation",
+  "@meal_configure_calculation": {
+    "description": "Action for a meal with no calculation configured."
+  },
+  "auth_welcome": "Welcome to ContaCarbo",
+  "@auth_welcome": {
+    "description": "Authentication UI: auth welcome."
+  },
+  "auth_login_subtitle": "Sign in to your account to continue.",
+  "@auth_login_subtitle": {
+    "description": "Authentication UI: auth login subtitle."
+  },
+  "auth_login": "Sign in",
+  "@auth_login": {
+    "description": "Authentication UI: auth login."
+  },
+  "auth_create_account": "Create account",
+  "@auth_create_account": {
+    "description": "Authentication UI: auth create account."
+  },
+  "auth_no_account": "New here?",
+  "@auth_no_account": {
+    "description": "Authentication UI: auth no account."
+  },
+  "auth_forgot_password": "Forgot password?",
+  "@auth_forgot_password": {
+    "description": "Authentication UI: auth forgot password."
+  },
+  "auth_profile_heading": "Tell us about yourself",
+  "@auth_profile_heading": {
+    "description": "Authentication UI: auth profile heading."
+  },
+  "auth_register_subtitle": "Fill in your details to set up your account.",
+  "@auth_register_subtitle": {
+    "description": "Authentication UI: auth register subtitle."
+  },
+  "auth_recover_account": "Recover account",
+  "@auth_recover_account": {
+    "description": "Authentication UI: auth recover account."
+  },
+  "auth_recovery_heading": "Forgot your password?",
+  "@auth_recovery_heading": {
+    "description": "Authentication UI: auth recovery heading."
+  },
+  "auth_recovery_subtitle": "Enter your account email to request access recovery.",
+  "@auth_recovery_subtitle": {
+    "description": "Authentication UI: auth recovery subtitle."
+  },
+  "auth_send_recovery": "Request recovery",
+  "@auth_send_recovery": {
+    "description": "Authentication UI: auth send recovery."
+  },
+  "auth_back_to_login": "Back to sign in",
+  "@auth_back_to_login": {
+    "description": "Authentication UI: auth back to login."
+  },
+  "form_name": "Full name",
+  "@form_name": {
+    "description": "Authentication UI: form name."
+  },
+  "form_name_hint": "What is your name?",
+  "@form_name_hint": {
+    "description": "Authentication UI: form name hint."
+  },
+  "form_email": "Email",
+  "@form_email": {
+    "description": "Authentication UI: form email."
+  },
+  "form_email_hint": "you@example.com",
+  "@form_email_hint": {
+    "description": "Authentication UI: form email hint."
+  },
+  "form_password": "Password",
+  "@form_password": {
+    "description": "Authentication UI: form password."
+  },
+  "form_repeat_password": "Repeat password",
+  "@form_repeat_password": {
+    "description": "Authentication UI: form repeat password."
+  },
+  "form_password_hint": "Enter your password",
+  "@form_password_hint": {
+    "description": "Authentication UI: form password hint."
+  },
+  "form_new_password_hint": "At least 6 characters",
+  "@form_new_password_hint": {
+    "description": "Authentication UI: form new password hint."
+  },
+  "form_repeat_password_hint": "Enter your password again",
+  "@form_repeat_password_hint": {
+    "description": "Authentication UI: form repeat password hint."
+  },
+  "form_birth_date": "Date of birth",
+  "@form_birth_date": {
+    "description": "Authentication UI: form birth date."
+  },
+  "form_birth_date_hint": "Select your date of birth",
+  "@form_birth_date_hint": {
+    "description": "Authentication UI: form birth date hint."
+  },
+  "form_gender": "Gender",
+  "@form_gender": {
+    "description": "Authentication UI: form gender."
+  },
+  "form_gender_hint": "Select an option",
+  "@form_gender_hint": {
+    "description": "Authentication UI: form gender hint."
+  },
+  "gender_female": "Female",
+  "@gender_female": {
+    "description": "Authentication UI: gender female."
+  },
+  "gender_male": "Male",
+  "@gender_male": {
+    "description": "Authentication UI: gender male."
+  },
+  "gender_non_binary": "Non-binary",
+  "@gender_non_binary": {
+    "description": "Authentication UI: gender non binary."
+  },
+  "gender_prefer_not_to_say": "Prefer not to say",
+  "@gender_prefer_not_to_say": {
+    "description": "Authentication UI: gender prefer not to say."
+  },
+  "form_required": "This field is required.",
+  "@form_required": {
+    "description": "Authentication UI: form required."
+  },
+  "form_invalid_email": "Enter a valid email address.",
+  "@form_invalid_email": {
+    "description": "Authentication UI: form invalid email."
+  },
+  "form_password_too_short": "Use at least 6 characters.",
+  "@form_password_too_short": {
+    "description": "Authentication UI: form password too short."
+  },
+  "form_password_mismatch": "Passwords do not match.",
+  "@form_password_mismatch": {
+    "description": "Authentication UI: form password mismatch."
+  },
+  "form_show_password": "Show password",
+  "@form_show_password": {
+    "description": "Authentication UI: form show password."
+  },
+  "form_hide_password": "Hide password",
+  "@form_hide_password": {
+    "description": "Authentication UI: form hide password."
+  },
+  "form_select_date": "Select date",
+  "@form_select_date": {
+    "description": "Authentication UI: form select date."
+  }
+}
