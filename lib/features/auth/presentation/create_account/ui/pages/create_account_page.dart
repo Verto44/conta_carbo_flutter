@@ -9,7 +9,7 @@ import 'package:conta_carbo/core/widgets/text_input_widget/input_text_type.dart'
 import '../../controllers/create_account_controller.dart';
 import '../../models/gender.dart';
 import '../../extensions/gender_extensions.dart';
-import '../widgets/auth_form_widget.dart';
+import '../../../shared/ui/widgets/auth_form_widget.dart';
 
 class CreateAccountPage extends StatefulWidget {
   const CreateAccountPage({super.key, required this.controller});
@@ -26,9 +26,9 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
     super.dispose();
   }
 
-  void _submit() {
+  void _onCreateAccountPressed() {
     FocusScope.of(context).unfocus();
-    widget.controller.validate();
+    widget.controller.validateCreateAccountForm();
   }
 
   @override
@@ -90,7 +90,11 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                   key: const ValueKey('register_gender'),
                   initialValue: widget.controller.gender,
                   isExpanded: true,
-                  hint: Text(context.loc.form_gender_hint),
+                  style: context.textTheme.bodyMedium,
+                  hint: Text(
+                    context.loc.form_gender_hint,
+                    style: context.theme.inputDecorationTheme.hintStyle,
+                  ),
                   decoration: const InputDecoration(errorMaxLines: 3),
                   items: [
                     for (final gender in Gender.values)
@@ -128,12 +132,12 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                       value != widget.controller.passwordController.text
                       ? context.loc.form_password_mismatch
                       : null,
-                  onFieldSubmitted: (_) => _submit(),
+                  onFieldSubmitted: (_) => _onCreateAccountPressed(),
                 ),
                 const SizedBox(height: AppSpacing.space24),
                 AppButtonWidget(
                   text: context.loc.auth_create_account,
-                  onPressed: _submit,
+                  onPressed: _onCreateAccountPressed,
                 ),
                 const SizedBox(height: AppSpacing.space8),
                 TextButton(

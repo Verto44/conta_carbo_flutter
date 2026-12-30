@@ -26,7 +26,7 @@ class CreateAccountController extends ChangeNotifier {
   }
 
   // UI validation only. No account is created or persisted in this step.
-  bool validate() => formKey.currentState?.validate() ?? false;
+  bool validateCreateAccountForm() => formKey.currentState?.validate() ?? false;
 
   @override
   void dispose() {

@@ -5,8 +5,6 @@ import '../../theme/app_icon_size.dart';
 import '../../theme/app_spacing.dart';
 import 'input_text_type.dart';
 
-/// Adapted from Meta Treino: external label, filled outlined field,
-/// password visibility and date picker, using ContaCarbo's theme.
 class TextInputWidget extends StatefulWidget {
   const TextInputWidget({
     super.key,
@@ -56,7 +54,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
   bool get _isPassword => widget.inputTextType == InputTextType.password;
   bool get _isDate => widget.inputTextType == InputTextType.date;
 
-  String? _validate(String? value) {
+  String? _validateInputValue(String? value) {
     final text = value ?? '';
     if (widget.isRequired && (_isPassword ? text.isEmpty : text.trim().isEmpty)) {
       return context.loc.form_required;
@@ -94,7 +92,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
         TextFormField(
           controller: widget.controller,
           enabled: widget.enabled,
-          validator: _validate,
+          validator: _validateInputValue,
           onChanged: widget.onChanged,
           onFieldSubmitted: widget.onFieldSubmitted,
           textInputAction: widget.textInputAction,

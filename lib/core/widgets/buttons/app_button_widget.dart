@@ -7,12 +7,7 @@ import '../../theme/app_spacing.dart';
 enum AppButtonType { filled, outlined }
 
 class AppButtonWidget extends StatelessWidget {
-  const AppButtonWidget({
-    super.key,
-    required this.text,
-    required this.onPressed,
-    this.type = AppButtonType.filled,
-  });
+  const AppButtonWidget({super.key, required this.text, required this.onPressed, this.type = AppButtonType.filled});
 
   final String text;
   final VoidCallback? onPressed;
@@ -23,17 +18,10 @@ class AppButtonWidget extends StatelessWidget {
     final style = ButtonStyle(
       minimumSize: const WidgetStatePropertyAll(Size(0, 56)),
       padding: const WidgetStatePropertyAll(
-        EdgeInsets.symmetric(
-          horizontal: AppSpacing.space16,
-          vertical: AppSpacing.space16,
-        ),
+        EdgeInsets.symmetric(horizontal: AppSpacing.space16, vertical: AppSpacing.space16),
       ),
       textStyle: WidgetStatePropertyAll(context.textTheme.labelLarge),
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.radius12),
-        ),
-      ),
+      shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.radius12))),
     );
     final label = Text(text, textAlign: TextAlign.center);
     return SizedBox(

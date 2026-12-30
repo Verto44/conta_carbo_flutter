@@ -28,20 +28,14 @@ class BasePageWidget extends StatelessWidget {
     return Scaffold(
       appBar: title == null
           ? null
-          : AppBar(
-              title: Text(title!),
-              automaticallyImplyLeading: automaticallyImplyLeading,
-              actions: actions,
-            ),
+          : AppBar(title: Text(title!), automaticallyImplyLeading: automaticallyImplyLeading, actions: actions),
       body: Stack(
         fit: StackFit.expand,
         children: [
           DecoratedBox(
             key: const ValueKey('base_page_background'),
             decoration: BoxDecoration(
-              gradient: context.isDarkMode
-                  ? AppColors.darkBackgroundGradient
-                  : AppColors.lightBackgroundGradient,
+              gradient: context.isDarkMode ? AppColors.darkBackgroundGradient : AppColors.lightBackgroundGradient,
             ),
           ),
           SafeArea(

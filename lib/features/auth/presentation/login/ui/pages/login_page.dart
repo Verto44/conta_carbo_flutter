@@ -9,7 +9,7 @@ import 'package:conta_carbo/core/widgets/text_input_widget/input_text_type.dart'
 import 'package:conta_carbo/core/routes/app_routes.dart';
 
 import '../../controllers/login_controller.dart';
-import '../widgets/auth_form_widget.dart';
+import '../../../shared/ui/widgets/auth_form_widget.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key, required this.controller});
@@ -26,9 +26,9 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _submit() {
+  void _onLoginPressed() {
     FocusScope.of(context).unfocus();
-    widget.controller.validate();
+    widget.controller.validateLoginForm();
   }
 
   @override
@@ -65,7 +65,7 @@ class _LoginPageState extends State<LoginPage> {
                 controller: widget.controller.passwordController,
                 inputTextType: InputTextType.password,
                 textInputAction: TextInputAction.done,
-                onFieldSubmitted: (_) => _submit(),
+                onFieldSubmitted: (_) => _onLoginPressed(),
                 icon: Icons.lock_outline,
                 autofillHints: const [AutofillHints.password],
               ),
@@ -84,7 +84,10 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
               const SizedBox(height: AppSpacing.space16),
-              AppButtonWidget(text: context.loc.auth_login, onPressed: _submit),
+              AppButtonWidget(
+                text: context.loc.auth_login,
+                onPressed: _onLoginPressed,
+              ),
               const SizedBox(height: AppSpacing.space24),
               Text(
                 context.loc.auth_no_account,

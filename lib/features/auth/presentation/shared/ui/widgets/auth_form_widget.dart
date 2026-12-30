@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:conta_carbo/gen/assets.gen.dart';
 import 'package:conta_carbo/core/extensions/context_extensions.dart';
 import 'package:conta_carbo/core/theme/app_spacing.dart';
 import 'package:conta_carbo/core/theme/app_radius.dart';
-import 'package:conta_carbo/core/theme/app_icon_size.dart';
 
 class AuthFormWidget extends StatelessWidget {
   const AuthFormWidget({
@@ -24,10 +24,12 @@ class AuthFormWidget extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (showBrand) ...[
-        Icon(
-          Icons.eco_outlined,
-          color: context.appColors.primary,
-          size: AppIconSize.size48,
+        Center(
+          child: Assets.images.homeMealIllustration.image(
+            height: context.isLargeText ? 88 : 112,
+            fit: BoxFit.contain,
+            excludeFromSemantics: true,
+          ),
         ),
         const SizedBox(height: AppSpacing.space8),
         Text(

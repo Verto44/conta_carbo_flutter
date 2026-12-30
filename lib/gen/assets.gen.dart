@@ -14,9 +14,9 @@ import 'package:flutter/widgets.dart';
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
-  /// File path: assets/images/home_meal_illustration.webp
+  /// File path: assets/images/home_meal_illustration.png
   AssetGenImage get homeMealIllustration =>
-      const AssetGenImage('assets/images/home_meal_illustration.webp');
+      const AssetGenImage('assets/images/home_meal_illustration.png');
 
   /// List of all assets
   List<AssetGenImage> get values => [homeMealIllustration];

@@ -6,7 +6,7 @@ class LoginController {
   final passwordController = TextEditingController();
 
   // UI validation only. Firebase authentication will be connected later.
-  bool validate() => formKey.currentState?.validate() ?? false;
+  bool validateLoginForm() => formKey.currentState?.validate() ?? false;
 
   void dispose() {
     emailController.dispose();

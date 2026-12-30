@@ -51,6 +51,12 @@ Os widgets usam o `build` padrão e acessam `context.appColors`, `context.appTyp
 
 ## Autenticação — UI
 
-A entrada do app agora é o login. Login, cadastro e recuperação ficam em `features/auth/presentation`, com pages, controllers e DI separados, inspirados no AdegaDex. O TextInputWidget foi adaptado do Meta Treino ao tema ContaCarbo, com label externo, preenchimento, validação, visibilidade de senha e seletor de data. O cadastro contém nome, e-mail, nascimento, gênero, senha e confirmação.
+A entrada do app agora é o login. Login, cadastro e recuperação ficam em `features/auth/presentation`, separados em `login`, `create_account` e `password_recovery`, cada um com controllers, DI e UI, seguindo a organização do Meta Treino. A referência de fluxo é o AdegaDex. O TextInputWidget foi adaptado do Meta Treino ao tema ContaCarbo, com label externo, preenchimento, validação, visibilidade de senha e seletor de data. O cadastro contém nome, e-mail, nascimento, gênero, senha e confirmação.
 
 Os botões de envio validam os formulários, sem simular login ou sucesso. Não há Firebase, chamadas de rede, persistência de credenciais, criação de conta ou envio de recuperação nesta etapa. A navegação entre essas telas já funciona e a recuperação recebe o e-mail digitado no login. A home continua registrada em `/home`. Login automático e restauração de sessão deverão ser conectados ao Firebase posteriormente.
+
+Os widgets comuns da autenticação ficam em `features/auth/presentation/shared/ui/widgets`; modelos e extensões de gênero pertencem a `create_account`.
+
+## Nomes de métodos
+
+Prefira nomes que indiquem a ação e seu contexto, como `validateLoginForm`, `validateCreateAccountForm`, `validatePasswordRecoveryForm` e `onLoginPressed`. Evite nomes genéricos como `submit` ou `validate` em métodos próprios.

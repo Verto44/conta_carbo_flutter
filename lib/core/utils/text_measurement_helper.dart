@@ -12,10 +12,7 @@ abstract final class TextMeasurementHelper {
     required double maxWidth,
   }) {
     var maxHeight = 0.0;
-    final painter = TextPainter(
-      textDirection: Directionality.of(context),
-      textScaler: context.textScaler,
-    );
+    final painter = TextPainter(textDirection: Directionality.of(context), textScaler: context.textScaler);
     try {
       for (final text in texts) {
         painter.text = TextSpan(text: text, style: style);

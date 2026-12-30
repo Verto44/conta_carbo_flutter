@@ -7,7 +7,7 @@ import 'package:conta_carbo/core/widgets/text_input_widget/text_input_widget.dar
 import 'package:conta_carbo/core/widgets/text_input_widget/input_text_type.dart';
 
 import '../../controllers/reset_password_controller.dart';
-import '../widgets/auth_form_widget.dart';
+import '../../../shared/ui/widgets/auth_form_widget.dart';
 
 class ResetPasswordPage extends StatefulWidget {
   const ResetPasswordPage({super.key, required this.controller});
@@ -24,9 +24,9 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     super.dispose();
   }
 
-  void _submit() {
+  void _onPasswordRecoveryPressed() {
     FocusScope.of(context).unfocus();
-    widget.controller.validate();
+    widget.controller.validatePasswordRecoveryForm();
   }
 
   @override
@@ -49,13 +49,13 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
               inputTextType: InputTextType.email,
               icon: Icons.mail_outline,
               textInputAction: TextInputAction.done,
-              onFieldSubmitted: (_) => _submit(),
+              onFieldSubmitted: (_) => _onPasswordRecoveryPressed(),
               autofillHints: const [AutofillHints.email],
             ),
             const SizedBox(height: AppSpacing.space24),
             AppButtonWidget(
               text: context.loc.auth_send_recovery,
-              onPressed: _submit,
+              onPressed: _onPasswordRecoveryPressed,
             ),
             const SizedBox(height: AppSpacing.space8),
             TextButton(

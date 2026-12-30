@@ -9,7 +9,8 @@ class ResetPasswordController {
   final emailController = TextEditingController();
 
   // UI validation only. No recovery email is sent.
-  bool validate() => formKey.currentState?.validate() ?? false;
+  bool validatePasswordRecoveryForm() =>
+      formKey.currentState?.validate() ?? false;
 
   void dispose() => emailController.dispose();
 }
