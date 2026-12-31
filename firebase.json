@@ -1,0 +1,34 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "conta-carbo-15095",
+          "appId": "1:808985782555:android:53f2c37fd764e66b480bbe",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "conta-carbo-15095",
+          "appId": "1:808985782555:ios:ff3b6bf9921cc959480bbe",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "conta-carbo-15095",
+          "configurations": {
+            "android": "1:808985782555:android:53f2c37fd764e66b480bbe",
+            "ios": "1:808985782555:ios:ff3b6bf9921cc959480bbe",
+            "web": "1:808985782555:web:f2ab00fc52a1f1aa480bbe"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

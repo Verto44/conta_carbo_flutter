@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "808985782555",
+    "project_id": "conta-carbo-15095",
+    "storage_bucket": "conta-carbo-15095.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:808985782555:android:53f2c37fd764e66b480bbe",
+        "android_client_info": {
+          "package_name": "com.example.conta_carbo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALgMYh2PIUfcQQIrVIauNQR50i7H0AphE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

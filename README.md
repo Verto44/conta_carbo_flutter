@@ -13,7 +13,7 @@ Home do ContaCarbo migrada do Android nativo. Estrutura e padrão de controller 
 - `lib/gen`: acesso tipado aos assets gerado pelo FlutterGen.
 - `assets`: imagens e fonte Inter do nativo.
 
-Nesta etapa, o estado fica em memória na apresentação. Ainda não há persistência, camadas domain/data ou drawer. A HomePage recebe apenas o controller. As quatro refeições são fixas em um grid responsivo 2×2, com cliques vazios nesta etapa.
+O estado das refeições fica em memória na apresentação. A autenticação tem camadas domain/data e persiste o perfil no Firestore; ainda não há drawer. A HomePage recebe apenas o controller. As quatro refeições são fixas em um grid responsivo 2×2, com cliques vazios nesta etapa.
 
 ## Executar
 
@@ -49,13 +49,40 @@ Use `AppIconSize.size28` para tamanhos de ícones e `AppRadius.radius20` para ar
 
 Os widgets usam o `build` padrão e acessam `context.appColors`, `context.appTypography` e `context.loc` diretamente. O `BasePageWidget` continua concentrando a estrutura visual comum das páginas.
 
-## Autenticação — UI
+## Autenticação com Firebase
 
-A entrada do app agora é o login. Login, cadastro e recuperação ficam em `features/auth/presentation`, separados em `login`, `create_account` e `password_recovery`, cada um com controllers, DI e UI, seguindo a organização do Meta Treino. A referência de fluxo é o AdegaDex. O TextInputWidget foi adaptado do Meta Treino ao tema ContaCarbo, com label externo, preenchimento, validação, visibilidade de senha e seletor de data. O cadastro contém nome, e-mail, nascimento, gênero, senha e confirmação.
+A entrada `/` é a RootPage, que exibe um loading com “Preparando o app”, inicializa o Firebase e aguarda a restauração da sessão pelo Firebase Auth. Com uma sessão válida, segue para `/home`; sem sessão, abre `/login`. Falhas de inicialização exibem uma opção de tentar novamente. O SDK gerencia a persistência da sessão, sem guardar senhas no app.
 
-Os botões de envio validam os formulários, sem simular login ou sucesso. Não há Firebase, chamadas de rede, persistência de credenciais, criação de conta ou envio de recuperação nesta etapa. A navegação entre essas telas já funciona e a recuperação recebe o e-mail digitado no login. A home continua registrada em `/home`. Login automático e restauração de sessão deverão ser conectados ao Firebase posteriormente.
+Login, cadastro e recuperação ficam em `features/auth/presentation`, com repositório injetado nos controllers e serviço Firebase em `features/auth/data`. A `AsyncController`, em `lib/core/controllers`, compartilha loading, bloqueio de requisições simultâneas, tratamento de erros e proteção após dispose. Login, cadastro, recuperação e root mantêm seus métodos funcionais nos respectivos controllers. Os formulários validam os dados, bloqueiam envios simultâneos e exibem mensagens de erro localizadas em `InfoBottomSheet`, seguindo o padrão do Meta Treino. Confirmações e falhas de inicialização usam o mesmo componente. Após login ou cadastro, a pilha de navegação é limpa e o fluxo passa pela root.
 
-Os widgets comuns da autenticação ficam em `features/auth/presentation/shared/ui/widgets`; modelos e extensões de gênero pertencem a `create_account`.
+O cadastro atualiza o nome no Firebase Auth e grava `users/{uid}` no Firestore com `uid`, `name`, `email`, `birthDate`, `gender`, `createdAt` e `updatedAt`. A data de nascimento representa a data civil em meia-noite UTC. Se o salvamento falhar, o serviço tenta excluir a conta recém-criada e encerra a sessão. Se essa compensação falhar, a mensagem informa que a conta existe com perfil incompleto. A home utiliza o nome do usuário autenticado.
+
+A recuperação recebe o e-mail digitado no login e chama o envio de redefinição do Firebase Auth. A confirmação é neutra para não revelar se o endereço possui cadastro.
+
+No console Firebase, habilite Authentication > Email/Password. As regras locais em `firestore.rules` limitam acesso ao perfil do próprio usuário e validam os campos. Para publicá-las no projeto configurado, execute:
+
+```sh
+firebase deploy --only firestore:rules --project conta-carbo-15095
+```
+
+Ativar o Firestore não publica automaticamente essas regras. A publicação substitui as regras existentes do projeto; revise-as se houver outras coleções em uso.
+
+Para validar os controllers e o fluxo de restauração de sessão:
+
+```sh
+flutter analyze
+flutter test
+```
+
+Os testes usam repositórios falsos e não criam contas nem enviam e-mails no projeto Firebase. A validação de ponta a ponta depende de executar o app com o provedor de e-mail/senha habilitado e as regras publicadas.
+
+## Injeção de dependências
+
+A estrutura segue o Meta Treino: `IDiContainer`, `GetItContainer` e `DiLocator` em `lib/core/di`; `AppPage` e `PageDependency` para compor as rotas. O `main` registra os serviços e repositórios compartilhados com `setupAppDependencies`, usando singletons criados sob demanda. O Firebase continua sendo inicializado pela root antes de acessar os serviços de autenticação.
+
+Cada DI de página implementa `init()` e `getPage()`. O escopo da rota cria a DI e executa `init()` uma vez, registrando a controller com um `instanceName` exclusivo. `getPage()` recupera essa mesma instância durante reconstruções e hot reload. Os argumentos da rota ficam disponíveis em `PageDependency.routeArguments`; a recuperação de senha usa o e-mail recebido apenas na inicialização.
+
+As páginas descartam seus controllers ao sair. A `BaseController<T>` remove o registro correspondente do container e impede notificações após o descarte. A `AsyncController<T>` mantém a execução assíncrona compartilhada. Abrir uma nova rota cria outra instância, sem compartilhar o estado dos formulários entre telas distintas.
 
 ## Nomes de métodos
 

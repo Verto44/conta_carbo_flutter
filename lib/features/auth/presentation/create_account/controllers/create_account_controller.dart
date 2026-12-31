@@ -1,8 +1,15 @@
+import '../../../domain/repositories/i_auth_repository.dart';
+
+import '../../../../../core/controllers/async_controller.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../models/gender.dart';
 
-class CreateAccountController extends ChangeNotifier {
+class CreateAccountController extends AsyncController<CreateAccountController> {
+  CreateAccountController({required this.repository, super.instanceName});
+  final IAuthRepository repository;
+
   final formKey = GlobalKey<FormState>();
   final nameController = TextEditingController();
   final emailController = TextEditingController();
@@ -15,7 +22,7 @@ class CreateAccountController extends ChangeNotifier {
   Gender? _gender;
   Gender? get gender => _gender;
 
-  void setBirthDate(DateTime value) {
+  void setBirthDate(DateTime? value) {
     _birthDate = value;
     notifyListeners();
   }
@@ -25,8 +32,18 @@ class CreateAccountController extends ChangeNotifier {
     notifyListeners();
   }
 
-  // UI validation only. No account is created or persisted in this step.
   bool validateCreateAccountForm() => formKey.currentState?.validate() ?? false;
+
+  Future<bool> createAccount() => executeAsyncOperation(
+    () => repository.createAccount(
+      name: nameController.text,
+      email: emailController.text,
+      password: passwordController.text,
+      birthDate: birthDate!,
+      gender: gender!.name,
+    ),
+    validate: validateCreateAccountForm,
+  );
 
   @override
   void dispose() {

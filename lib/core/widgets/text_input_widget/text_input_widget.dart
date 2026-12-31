@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
 import '../../extensions/context_extensions.dart';
 import '../../theme/app_icon_size.dart';
 import '../../theme/app_spacing.dart';
 import 'input_text_type.dart';
+import 'formatters/date_input_formatter.dart';
+import 'formatters/name_input_formatter.dart';
 
 class TextInputWidget extends StatefulWidget {
   const TextInputWidget({
@@ -41,7 +44,7 @@ class TextInputWidget extends StatefulWidget {
   final bool enabled;
   final int minPasswordLength;
   final DateTime? dateValue;
-  final ValueChanged<DateTime>? onDateChanged;
+  final ValueChanged<DateTime?>? onDateChanged;
   final DateTime? firstDate;
   final DateTime? lastDate;
 
@@ -60,6 +63,10 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       return context.loc.form_required;
     }
     if (text.isEmpty) return widget.validator?.call(value);
+    if (_isDate) {
+      final date = parseValidDate(text);
+      if (date == null) return context.loc.form_invalid_date;
+    }
     if (widget.inputTextType == InputTextType.email && !RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(text.trim())) {
       return context.loc.form_invalid_email;
     }
@@ -69,10 +76,28 @@ class _TextInputWidgetState extends State<TextInputWidget> {
     return widget.validator?.call(value);
   }
 
-  Future<void> _pickDate() async {
+  DateTime? parseValidDate(String text) {
+    // Require a complete year rather than accepting abbreviated dates.
+    final separator = MaterialLocalizations.of(context).dateSeparator;
+    final parts = text.trim().split(separator);
+    if (parts.length != 3 || parts.last.length != 4) return null;
+    final date = MaterialLocalizations.of(context).parseCompactDate(text.trim());
+    if (date == null) return null;
     final first = DateUtils.dateOnly(widget.firstDate ?? DateTime(1900));
     final last = DateUtils.dateOnly(widget.lastDate ?? DateTime.now());
-    var initial = DateUtils.dateOnly(widget.dateValue ?? last);
+    return date.isBefore(first) || date.isAfter(last) ? null : date;
+  }
+
+  void handleInputChanged(String value) {
+    if (_isDate) widget.onDateChanged?.call(parseValidDate(value));
+    widget.onChanged?.call(value);
+  }
+
+  Future<void> selectDateFromCalendar() async {
+    FocusScope.of(context).unfocus();
+    final first = DateUtils.dateOnly(widget.firstDate ?? DateTime(1900));
+    final last = DateUtils.dateOnly(widget.lastDate ?? DateTime.now());
+    var initial = DateUtils.dateOnly(parseValidDate(widget.controller.text) ?? widget.dateValue ?? last);
     if (initial.isBefore(first)) initial = first;
     if (initial.isAfter(last)) initial = last;
     final picked = await showDatePicker(context: context, initialDate: initial, firstDate: first, lastDate: last);
@@ -93,19 +118,24 @@ class _TextInputWidgetState extends State<TextInputWidget> {
           controller: widget.controller,
           enabled: widget.enabled,
           validator: _validateInputValue,
-          onChanged: widget.onChanged,
+          onChanged: handleInputChanged,
           onFieldSubmitted: widget.onFieldSubmitted,
           textInputAction: widget.textInputAction,
           autofillHints: widget.autofillHints,
-          readOnly: _isDate,
-          onTap: _isDate ? _pickDate : null,
+          inputFormatters: _isDate
+              ? [
+                  FilteringTextInputFormatter.digitsOnly,
+                  DateInputFormatter(separator: MaterialLocalizations.of(context).dateSeparator),
+                ]
+              : widget.inputTextType == InputTextType.name
+              ? [NameInputFormatter()]
+              : null,
           obscureText: _isPassword && !_passwordVisible,
           autocorrect: !_isPassword && widget.inputTextType != InputTextType.email,
           enableSuggestions: !_isPassword && widget.inputTextType != InputTextType.email,
-          textCapitalization: widget.inputTextType == InputTextType.name
-              ? TextCapitalization.words
-              : TextCapitalization.none,
+          textCapitalization: TextCapitalization.none,
           keyboardType: switch (widget.inputTextType) {
+            InputTextType.date => TextInputType.number,
             InputTextType.email => TextInputType.emailAddress,
             InputTextType.name => TextInputType.name,
             InputTextType.password => TextInputType.visiblePassword,
@@ -128,7 +158,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
                 : _isDate
                 ? IconButton(
                     tooltip: context.loc.form_select_date,
-                    onPressed: _pickDate,
+                    onPressed: widget.enabled ? selectDateFromCalendar : null,
                     icon: const Icon(Icons.calendar_month_outlined, size: AppIconSize.size24),
                   )
                 : null,
