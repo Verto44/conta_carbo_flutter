@@ -113,7 +113,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get form_birth_date => 'Data de nascimento';
 
   @override
-  String get form_birth_date_hint => 'Selecione sua data de nascimento';
+  String get form_birth_date_hint => 'DD/MM/AAAA';
 
   @override
   String get form_gender => 'Gênero';
@@ -153,4 +153,62 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get form_select_date => 'Selecionar data';
+
+  @override
+  String get root_preparing => 'Preparando o app';
+
+  @override
+  String get auth_retry => 'Tentar novamente';
+
+  @override
+  String get auth_working => 'Aguarde…';
+
+  @override
+  String get auth_invalid_credentials => 'E-mail ou senha incorretos.';
+
+  @override
+  String get auth_email_in_use => 'Este e-mail já está cadastrado.';
+
+  @override
+  String get auth_too_many_requests =>
+      'Muitas tentativas. Tente novamente mais tarde.';
+
+  @override
+  String get auth_network_error => 'Verifique sua conexão e tente novamente.';
+
+  @override
+  String get auth_user_disabled => 'Esta conta foi desativada.';
+
+  @override
+  String get auth_not_enabled =>
+      'O acesso por e-mail e senha não está habilitado.';
+
+  @override
+  String get auth_profile_permission_error =>
+      'Não foi possível salvar seu perfil. Entre em contato com o suporte.';
+
+  @override
+  String get auth_profile_incomplete =>
+      'Sua conta foi criada, mas o perfil não pôde ser salvo. Entre em contato com o suporte antes de tentar novamente.';
+
+  @override
+  String get auth_unknown_error =>
+      'Não foi possível concluir esta ação. Tente novamente.';
+
+  @override
+  String get auth_recovery_sent =>
+      'Se existir uma conta com este e-mail, você receberá as instruções para redefinir a senha.';
+
+  @override
+  String get common_ok => 'OK';
+
+  @override
+  String get auth_recovery_sent_title => 'Confira seu e-mail';
+
+  @override
+  String get auth_failure_title => 'Não foi possível autenticar';
+
+  @override
+  String get form_invalid_date =>
+      'Informe uma data válida dentro do período permitido.';
 }

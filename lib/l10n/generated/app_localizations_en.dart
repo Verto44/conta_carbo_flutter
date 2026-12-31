@@ -113,7 +113,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get form_birth_date => 'Date of birth';
 
   @override
-  String get form_birth_date_hint => 'Select your date of birth';
+  String get form_birth_date_hint => 'MM/DD/YYYY';
 
   @override
   String get form_gender => 'Gender';
@@ -153,4 +153,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get form_select_date => 'Select date';
+
+  @override
+  String get root_preparing => 'Preparing the app';
+
+  @override
+  String get auth_retry => 'Try again';
+
+  @override
+  String get auth_working => 'Please wait…';
+
+  @override
+  String get auth_invalid_credentials => 'Incorrect email or password.';
+
+  @override
+  String get auth_email_in_use => 'This email is already registered.';
+
+  @override
+  String get auth_too_many_requests => 'Too many attempts. Try again later.';
+
+  @override
+  String get auth_network_error => 'Check your connection and try again.';
+
+  @override
+  String get auth_user_disabled => 'This account has been disabled.';
+
+  @override
+  String get auth_not_enabled => 'Email and password sign-in is not enabled.';
+
+  @override
+  String get auth_profile_permission_error =>
+      'Unable to save your profile. Please contact support.';
+
+  @override
+  String get auth_profile_incomplete =>
+      'Your account was created, but the profile could not be saved. Contact support before trying again.';
+
+  @override
+  String get auth_unknown_error => 'Unable to complete this action. Try again.';
+
+  @override
+  String get auth_recovery_sent =>
+      'If an account exists for this email, you will receive password reset instructions.';
+
+  @override
+  String get common_ok => 'OK';
+
+  @override
+  String get auth_recovery_sent_title => 'Check your email';
+
+  @override
+  String get auth_failure_title => 'Unable to authenticate';
+
+  @override
+  String get form_invalid_date =>
+      'Enter a valid date within the allowed range.';
 }

@@ -296,7 +296,7 @@ abstract class AppLocalizations {
   /// Authentication UI: form birth date hint.
   ///
   /// In en, this message translates to:
-  /// **'Select your date of birth'**
+  /// **'MM/DD/YYYY'**
   String get form_birth_date_hint;
 
   /// Authentication UI: form gender.
@@ -376,6 +376,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select date'**
   String get form_select_date;
+
+  /// No description provided for @root_preparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the app'**
+  String get root_preparing;
+
+  /// No description provided for @auth_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get auth_retry;
+
+  /// No description provided for @auth_working.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait…'**
+  String get auth_working;
+
+  /// No description provided for @auth_invalid_credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password.'**
+  String get auth_invalid_credentials;
+
+  /// No description provided for @auth_email_in_use.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered.'**
+  String get auth_email_in_use;
+
+  /// No description provided for @auth_too_many_requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get auth_too_many_requests;
+
+  /// No description provided for @auth_network_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get auth_network_error;
+
+  /// No description provided for @auth_user_disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get auth_user_disabled;
+
+  /// No description provided for @auth_not_enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and password sign-in is not enabled.'**
+  String get auth_not_enabled;
+
+  /// No description provided for @auth_profile_permission_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save your profile. Please contact support.'**
+  String get auth_profile_permission_error;
+
+  /// No description provided for @auth_profile_incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was created, but the profile could not be saved. Contact support before trying again.'**
+  String get auth_profile_incomplete;
+
+  /// No description provided for @auth_unknown_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to complete this action. Try again.'**
+  String get auth_unknown_error;
+
+  /// No description provided for @auth_recovery_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for this email, you will receive password reset instructions.'**
+  String get auth_recovery_sent;
+
+  /// No description provided for @common_ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get common_ok;
+
+  /// No description provided for @auth_recovery_sent_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get auth_recovery_sent_title;
+
+  /// No description provided for @auth_failure_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to authenticate'**
+  String get auth_failure_title;
+
+  /// No description provided for @form_invalid_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid date within the allowed range.'**
+  String get form_invalid_date;
 }
 
 class _AppLocalizationsDelegate

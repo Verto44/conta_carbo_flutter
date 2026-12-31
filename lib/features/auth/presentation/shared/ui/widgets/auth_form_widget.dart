@@ -32,11 +32,7 @@ class AuthFormWidget extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.space8),
-        Text(
-          context.loc.app_name,
-          textAlign: TextAlign.center,
-          style: context.textTheme.headlineMedium,
-        ),
+        Text(context.loc.app_name, textAlign: TextAlign.center, style: context.textTheme.headlineMedium),
         const SizedBox(height: AppSpacing.space32),
       ],
       Container(
@@ -49,17 +45,9 @@ class AuthFormWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: context.textTheme.headlineSmall,
-            ),
+            Text(title, textAlign: TextAlign.center, style: context.textTheme.headlineSmall),
             const SizedBox(height: AppSpacing.space8),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: context.appTypography.bodyMuted,
-            ),
+            Text(subtitle, textAlign: TextAlign.center, style: context.appTypography.bodyMuted),
             const SizedBox(height: AppSpacing.space24),
             child,
           ],

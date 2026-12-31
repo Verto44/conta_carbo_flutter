@@ -138,7 +138,7 @@
   "@form_birth_date": {
     "description": "Authentication UI: form birth date."
   },
-  "form_birth_date_hint": "Select your date of birth",
+  "form_birth_date_hint": "MM/DD/YYYY",
   "@form_birth_date_hint": {
     "description": "Authentication UI: form birth date hint."
   },
@@ -193,5 +193,22 @@
   "form_select_date": "Select date",
   "@form_select_date": {
     "description": "Authentication UI: form select date."
-  }
+  },
+  "root_preparing": "Preparing the app",
+  "auth_retry": "Try again",
+  "auth_working": "Please wait…",
+  "auth_invalid_credentials": "Incorrect email or password.",
+  "auth_email_in_use": "This email is already registered.",
+  "auth_too_many_requests": "Too many attempts. Try again later.",
+  "auth_network_error": "Check your connection and try again.",
+  "auth_user_disabled": "This account has been disabled.",
+  "auth_not_enabled": "Email and password sign-in is not enabled.",
+  "auth_profile_permission_error": "Unable to save your profile. Please contact support.",
+  "auth_profile_incomplete": "Your account was created, but the profile could not be saved. Contact support before trying again.",
+  "auth_unknown_error": "Unable to complete this action. Try again.",
+  "auth_recovery_sent": "If an account exists for this email, you will receive password reset instructions.",
+  "common_ok": "OK",
+  "auth_recovery_sent_title": "Check your email",
+  "auth_failure_title": "Unable to authenticate",
+  "form_invalid_date": "Enter a valid date within the allowed range."
 }
